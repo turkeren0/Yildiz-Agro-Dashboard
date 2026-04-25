@@ -67,8 +67,10 @@ function deviceIdsFromRows(rows: SensorRow[]): string[] {
 }
 
 function rowsToPoints(rows: SensorRow[], deviceId: string): Point[] {
+  const sixHoursAgo = Date.now() - 6 * 60 * 60 * 1000;
+
   const sorted = rows
-    .filter((r) => r.device_id === deviceId && r.received_at)
+    .filter((r) => r.device_id === deviceId && r.received_at && new Date(r.received_at).getTime() >= sixHoursAgo)
     .sort((a, b) => +new Date(a.received_at!) - +new Date(b.received_at!));
 
   let pts: Point[] = [];
