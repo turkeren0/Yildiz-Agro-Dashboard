@@ -3,8 +3,8 @@ import { LatLngBounds } from "leaflet";
 import { CircleMarker, MapContainer, Popup, TileLayer, useMap } from "react-leaflet";
 import type { SensorRow } from "../types/sensor";
 
-/** Etiketsiz koyu karo (yer adları yok). Kaynak: CARTO basemap listesi. */
-const DARK_TILE = "https://{s}.basemaps.cartocdn.com/rastertiles/dark_nolabels/{z}/{x}/{y}{r}.png";
+/** Etiketsiz açık karo (yer adları yok). Kaynak: CARTO basemap listesi. */
+const LIGHT_TILE = "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png";
 const TILE_ATTR =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>';
 
@@ -92,10 +92,10 @@ export function SensorMap({ rows }: { rows: SensorRow[] }) {
       <MapContainer
         center={[38.9, 35.2]}
         zoom={6}
-        style={{ height: "100%", width: "100%", background: "#0a0c0b" }}
+        style={{ height: "100%", width: "100%", background: "#e2e8e5" }}
         scrollWheelZoom
       >
-        <TileLayer attribution={TILE_ATTR} url={DARK_TILE} subdomains="abcd" maxZoom={20} />
+        <TileLayer attribution={TILE_ATTR} url={LIGHT_TILE} subdomains="abcd" maxZoom={20} />
         <MapFit positions={fitPositions} />
         {sensorMarkers.map((mk) => (
           <CircleMarker
@@ -103,8 +103,8 @@ export function SensorMap({ rows }: { rows: SensorRow[] }) {
             center={mk.center}
             radius={9}
             pathOptions={{
-              color: "#5ee4ad",
-              fillColor: "#5ee4ad",
+              color: "#11a26d",
+              fillColor: "#11a26d",
               fillOpacity: 0.9,
               weight: 2,
             }}
@@ -131,8 +131,8 @@ export function SensorMap({ rows }: { rows: SensorRow[] }) {
             center={mk.center}
             radius={8}
             pathOptions={{
-              color: "#d4a84b",
-              fillColor: "#d4a84b",
+              color: "#c2952b",
+              fillColor: "#c2952b",
               fillOpacity: 0.85,
               weight: 2,
             }}
@@ -155,8 +155,8 @@ export function SensorMap({ rows }: { rows: SensorRow[] }) {
         ))}
       </MapContainer>
       <div className="map-legend">
-        <LegendChip color="#5ee4ad" label="Sensör" />
-        <LegendChip color="#d4a84b" label="Gateway" />
+        <LegendChip color="#11a26d" label="Sensör" />
+        <LegendChip color="#c2952b" label="Gateway" />
       </div>
     </div>
   );

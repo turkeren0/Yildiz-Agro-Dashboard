@@ -29,15 +29,15 @@ export function BrandLogo({ size = 44 }: { size?: number }) {
     >
       <defs>
         <linearGradient id={gFill} x1="8" y1="10" x2="40" y2="38" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#e8c547" />
-          <stop offset="1" stopColor="#5ee4ad" />
+          <stop stopColor="#d4a84b" />
+          <stop offset="1" stopColor="#11a26d" />
         </linearGradient>
         <linearGradient id={gRing} x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
-          <stop stopColor="rgba(255,255,255,0.14)" />
-          <stop offset="1" stopColor="rgba(255,255,255,0.04)" />
+          <stop stopColor="rgba(0,0,0,0.06)" />
+          <stop offset="1" stopColor="rgba(0,0,0,0.02)" />
         </linearGradient>
       </defs>
-      <rect x="1" y="1" width="46" height="46" rx="14" fill={`url(#${gRing})`} stroke="rgba(255,255,255,0.12)" />
+      <rect x="1" y="1" width="46" height="46" rx="14" fill={`url(#${gRing})`} stroke="rgba(0,0,0,0.1)" />
       <path d={up} fill={`url(#${gFill})`} opacity={0.92} />
       <path d={down} fill={`url(#${gFill})`} opacity={0.75} />
     </svg>

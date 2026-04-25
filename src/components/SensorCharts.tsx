@@ -16,14 +16,15 @@ import type { SensorRow } from "../types/sensor";
 const CHART_HEIGHT = 300;
 const CHART_MARGIN = { top: 38, right: 14, left: 2, bottom: 6 };
 
-const axis = { stroke: "#8aa399", fontSize: 13 };
-const grid = { stroke: "#2a3830", strokeDasharray: "3 6" as const };
+const axis = { fill: "#5b7569", stroke: "none", fontSize: 13, fontWeight: 400 };
+const grid = { stroke: "#e2e8e5", strokeDasharray: "3 6" as const };
 const tooltipStyle = {
-  background: "#141c18",
-  border: "1px solid #2a3830",
+  background: "#ffffff",
+  border: "1px solid #d1e0d8",
   borderRadius: 8,
-  color: "#e8f0eb",
+  color: "#1a231f",
   fontSize: 13,
+  boxShadow: "0 8px 24px rgba(0,0,0,0.08)"
 };
 
 const legendTop = {
@@ -36,11 +37,25 @@ const legendTop = {
 
 type Point = {
   label: string;
+  timestamp: number;
   soil_moisture: number | null;
   soil_temperature_c: number | null;
   nitrogen: number | null;
   phosphorus: number | null;
   potassium: number | null;
+  isGap?: boolean;
+};
+
+const dateFormatter = (tick: any) => {
+  if (!tick) return "";
+  const d = new Date(Number(tick));
+  if (isNaN(d.getTime())) return "";
+  return d.toLocaleString("tr-TR", {
+    month: "numeric",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 };
 
 function deviceIdsFromRows(rows: SensorRow[]): string[] {
@@ -56,25 +71,40 @@ function rowsToPoints(rows: SensorRow[], deviceId: string): Point[] {
     .filter((r) => r.device_id === deviceId && r.received_at)
     .sort((a, b) => +new Date(a.received_at!) - +new Date(b.received_at!));
 
-  let pts: Point[] = sorted.map((r) => {
+  let pts: Point[] = [];
+  for (let i = 0; i < sorted.length; i++) {
+    const r = sorted[i];
     const d = new Date(r.received_at!);
-    return {
-      label: d.toLocaleString("tr-TR", {
-        month: "numeric",
-        day: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
+
+    if (i > 0) {
+      const prevD = new Date(sorted[i - 1].received_at!);
+      if (d.getTime() - prevD.getTime() > 30 * 60 * 1000) {
+        pts.push({
+          label: "",
+          timestamp: prevD.getTime() + 1,
+          soil_moisture: null,
+          soil_temperature_c: null,
+          nitrogen: null,
+          phosphorus: null,
+          potassium: null,
+          isGap: true,
+        });
+      }
+    }
+
+    pts.push({
+      label: dateFormatter(d.getTime()),
+      timestamp: d.getTime(),
       soil_moisture: r.soil_moisture,
       soil_temperature_c: r.soil_temperature_c,
       nitrogen: r.nitrogen,
       phosphorus: r.phosphorus,
       potassium: r.potassium,
-    };
-  });
+    });
+  }
 
   if (pts.length > 96) {
-    pts = pts.filter((_, i) => i % 2 === 0);
+    pts = pts.filter((p, i) => i % 2 === 0 || p.isGap);
   }
   return pts;
 }
@@ -143,7 +173,7 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
         <button
           onClick={handleExport}
           className="ui-select"
-          style={{ marginLeft: "auto", background: "var(--accent-soft)", color: "var(--accent)", fontWeight: 600, border: "1px solid rgba(94, 228, 173, 0.3)" }}
+          style={{ marginLeft: "auto", background: "var(--accent-soft)", color: "var(--accent)", fontWeight: 600, border: "1px solid rgba(17, 156, 98, 0.3)" }}
         >
           Excel Olarak İndir
         </button>
@@ -158,29 +188,42 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
               <LineChart data={points} margin={CHART_MARGIN}>
                 <Legend {...legendTop} />
                 <CartesianGrid {...grid} />
-                <XAxis dataKey="label" tick={axis} tickMargin={8} minTickGap={28} />
+                <XAxis 
+                  dataKey="timestamp" 
+                  type="number" 
+                  scale="time" 
+                  domain={["dataMin", "dataMax"]} 
+                  tickFormatter={dateFormatter} 
+                  tick={axis} 
+                  tickMargin={8} 
+                  minTickGap={28} 
+                />
                 <YAxis yAxisId="l" tick={axis} width={42} domain={["auto", "auto"]} />
                 <YAxis yAxisId="r" orientation="right" tick={axis} width={44} domain={["auto", "auto"]} />
-                <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "var(--muted)" }} />
+                <Tooltip 
+                  contentStyle={tooltipStyle} 
+                  labelStyle={{ color: "var(--muted)" }} 
+                  labelFormatter={dateFormatter}
+                />
                 <Line
                   yAxisId="l"
                   type="monotone"
                   dataKey="soil_moisture"
                   name={METRIC_DISPLAY.soil_moisture.label}
-                  stroke="#5ee4ad"
+                  stroke="#11a26d"
                   strokeWidth={2}
                   dot={false}
-                  connectNulls
+                  connectNulls={false}
                 />
                 <Line
                   yAxisId="r"
                   type="monotone"
                   dataKey="soil_temperature_c"
                   name={METRIC_DISPLAY.soil_temperature_c.label}
-                  stroke="#d4a84b"
+                  stroke="#c2952b"
                   strokeWidth={2}
                   dot={false}
-                  connectNulls
+                  connectNulls={false}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -191,19 +234,32 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
               <LineChart data={points} margin={CHART_MARGIN}>
                 <Legend {...legendTop} />
                 <CartesianGrid {...grid} />
-                <XAxis dataKey="label" tick={axis} tickMargin={8} minTickGap={28} />
+                <XAxis 
+                  dataKey="timestamp" 
+                  type="number" 
+                  scale="time" 
+                  domain={["dataMin", "dataMax"]} 
+                  tickFormatter={dateFormatter} 
+                  tick={axis} 
+                  tickMargin={8} 
+                  minTickGap={28} 
+                />
                 <YAxis tick={axis} width={42} domain={["auto", "auto"]} />
-                <Tooltip contentStyle={tooltipStyle} labelStyle={{ color: "var(--muted)" }} />
+                <Tooltip 
+                  contentStyle={tooltipStyle} 
+                  labelStyle={{ color: "var(--muted)" }} 
+                  labelFormatter={dateFormatter}
+                />
                 {(["nitrogen", "phosphorus", "potassium"] as const).map((key, i) => (
                   <Line
                     key={key}
                     type="monotone"
                     dataKey={key}
                     name={METRIC_DISPLAY[key].label}
-                    stroke={["#7eb8ff", "#c49bdf", "#f0a070"][i]}
+                    stroke={["#2563eb", "#9333ea", "#ea580c"][i]}
                     strokeWidth={2}
                     dot={false}
-                    connectNulls
+                    connectNulls={false}
                   />
                 ))}
               </LineChart>
