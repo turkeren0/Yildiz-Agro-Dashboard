@@ -1,0 +1,21 @@
+export type SensorRow = {
+  id: number;
+  device_id: string | null;
+  received_at: string | null;
+  nitrogen: number | null;
+  phosphorus: number | null;
+  potassium: number | null;
+  soil_moisture: number | null;
+  soil_temperature_c: number | null;
+  gateway_id: string | null;
+  rssi: number | null;
+  snr: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  altitude: number | null;
+  location_source: string | null;
+  gateway_latitude: number | null;
+  gateway_longitude: number | null;
+  gateway_altitude: number | null;
+  raw_json: unknown;
+};
