@@ -1,0 +1,7 @@
+<svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="46" height="46" rx="14" fill="#f2f7f4" stroke="#11a26d" stroke-width="1.5" />
+  <!-- Yukarı bakan üçgen (yeşil koyu) -->
+  <path d="M 24,10 L 36.3,28 L 11.7,28 Z" fill="#11a26d" opacity="0.95" />
+  <!-- Aşağı bakan üçgen (yeşil açık) -->
+  <path d="M 36.3,20 L 24,38 L 11.7,20 Z" fill="#11a26d" opacity="0.65" />
+</svg>

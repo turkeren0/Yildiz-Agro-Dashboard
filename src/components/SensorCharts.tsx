@@ -174,10 +174,10 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
         </select>
         <button
           onClick={handleExport}
-          className="ui-select"
-          style={{ marginLeft: "auto", background: "var(--accent-soft)", color: "var(--accent)", fontWeight: 600, border: "1px solid rgba(17, 156, 98, 0.3)" }}
+          className="ui-button ui-button--accent"
+          style={{ marginLeft: "auto" }}
         >
-          Excel Olarak İndir
+          ⬇ Excel'e Aktar
         </button>
       </div>
 
