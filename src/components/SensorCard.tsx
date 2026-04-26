@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { METRIC_DISPLAY, METRIC_ORDER } from "../constants/sensorFields";
 import type { SensorRow } from "../types/sensor";
-import { IconK, IconMoisture, IconN, IconP, IconTemp } from "./metricIcons";
+import { IconK, IconMoisture, IconN, IconP, IconTemp, IconTest } from "./metricIcons";
 
 function fmt(v: number | null | undefined, suffix = ""): string {
   if (v === null || v === undefined) return "—";
@@ -26,6 +26,9 @@ const metricIcon: Record<(typeof METRIC_ORDER)[number], ReactNode> = {
   nitrogen: <IconN />,
   phosphorus: <IconP />,
   potassium: <IconK />,
+  test1: <IconTest />,
+  test2: <IconTest />,
+  test3: <IconTest />,
 };
 
 type Props = { row: SensorRow };

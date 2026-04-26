@@ -8,13 +8,16 @@ export const DECODED_PAYLOAD_KEYS = [
   "potassium",
   "soil_moisture",
   "soil_temperature_c",
+  "test1",
+  "test2",
+  "test3",
 ] as const;
 
 export type DecodedPayloadKey = (typeof DECODED_PAYLOAD_KEYS)[number];
 
 /** Kart ve tabloda gösterim: Türkçe etiket + birim (sabit şema). */
 export const METRIC_DISPLAY: Record<
-  "soil_moisture" | "soil_temperature_c" | "nitrogen" | "phosphorus" | "potassium",
+  "soil_moisture" | "soil_temperature_c" | "nitrogen" | "phosphorus" | "potassium" | "test1" | "test2" | "test3",
   { label: string; shortLabel: string; suffix: string; payloadKey: DecodedPayloadKey }
 > = {
   soil_moisture: {
@@ -47,6 +50,24 @@ export const METRIC_DISPLAY: Record<
     suffix: "",
     payloadKey: "potassium",
   },
+  test1: {
+    label: "Test 1",
+    shortLabel: "T1",
+    suffix: "",
+    payloadKey: "test1",
+  },
+  test2: {
+    label: "Test 2",
+    shortLabel: "T2",
+    suffix: "",
+    payloadKey: "test2",
+  },
+  test3: {
+    label: "Test 3",
+    shortLabel: "T3",
+    suffix: "",
+    payloadKey: "test3",
+  },
 } as const;
 
 export const METRIC_ORDER = [
@@ -55,4 +76,7 @@ export const METRIC_ORDER = [
   "nitrogen",
   "phosphorus",
   "potassium",
+  "test1",
+  "test2",
+  "test3",
 ] as const satisfies readonly (keyof typeof METRIC_DISPLAY)[];

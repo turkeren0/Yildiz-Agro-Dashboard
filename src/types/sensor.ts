@@ -7,6 +7,9 @@ export type SensorRow = {
   potassium: number | null;
   soil_moisture: number | null;
   soil_temperature_c: number | null;
+  test1: number | null;
+  test2: number | null;
+  test3: number | null;
   gateway_id: string | null;
   rssi: number | null;
   snr: number | null;

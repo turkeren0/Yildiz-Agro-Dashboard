@@ -43,6 +43,9 @@ type Point = {
   nitrogen: number | null;
   phosphorus: number | null;
   potassium: number | null;
+  test1: number | null;
+  test2: number | null;
+  test3: number | null;
   isGap?: boolean;
 };
 
@@ -89,6 +92,9 @@ function rowsToPoints(rows: SensorRow[], deviceId: string): Point[] {
           nitrogen: null,
           phosphorus: null,
           potassium: null,
+          test1: null,
+          test2: null,
+          test3: null,
           isGap: true,
         });
       }
@@ -102,6 +108,9 @@ function rowsToPoints(rows: SensorRow[], deviceId: string): Point[] {
       nitrogen: r.nitrogen,
       phosphorus: r.phosphorus,
       potassium: r.potassium,
+      test1: r.test1,
+      test2: r.test2,
+      test3: r.test3,
     });
   }
 
@@ -132,6 +141,9 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
       "Azot (N)": r.nitrogen,
       "Fosfor (P)": r.phosphorus,
       "Potasyum (K)": r.potassium,
+      "Test 1": r.test1,
+      "Test 2": r.test2,
+      "Test 3": r.test3,
       "Sinyal (RSSI)": r.rssi,
       "SNR": r.snr,
       "Enlem": r.latitude,
@@ -259,6 +271,43 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
                     dataKey={key}
                     name={METRIC_DISPLAY[key].label}
                     stroke={["#2563eb", "#9333ea", "#ea580c"][i]}
+                    strokeWidth={2}
+                    dot={false}
+                    connectNulls={false}
+                  />
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+          </ChartPanel>
+
+          <ChartPanel>
+            <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
+              <LineChart data={points} margin={CHART_MARGIN}>
+                <Legend {...legendTop} />
+                <CartesianGrid {...grid} />
+                <XAxis 
+                  dataKey="timestamp" 
+                  type="number" 
+                  scale="time" 
+                  domain={["dataMin", "dataMax"]} 
+                  tickFormatter={dateFormatter} 
+                  tick={axis} 
+                  tickMargin={8} 
+                  minTickGap={28} 
+                />
+                <YAxis tick={axis} width={42} domain={["auto", "auto"]} />
+                <Tooltip 
+                  contentStyle={tooltipStyle} 
+                  labelStyle={{ color: "var(--muted)" }} 
+                  labelFormatter={dateFormatter}
+                />
+                {(["test1", "test2", "test3"] as const).map((key, i) => (
+                  <Line
+                    key={key}
+                    type="monotone"
+                    dataKey={key}
+                    name={METRIC_DISPLAY[key].label}
+                    stroke={["#ef4444", "#10b981", "#3b82f6"][i]}
                     strokeWidth={2}
                     dot={false}
                     connectNulls={false}
