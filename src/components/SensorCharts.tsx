@@ -38,14 +38,14 @@ const legendTop = {
 type Point = {
   label: string;
   timestamp: number;
-  soil_moisture: number | null;
-  soil_temperature_c: number | null;
-  nitrogen: number | null;
-  phosphorus: number | null;
-  potassium: number | null;
-  test1: number | null;
-  test2: number | null;
-  test3: number | null;
+  message1: number | null;
+  message2: number | null;
+  message3: number | null;
+  message4: number | null;
+  message5: number | null;
+  message6: number | null;
+  message7: number | null;
+  message8: number | null;
   isGap?: boolean;
 };
 
@@ -87,14 +87,14 @@ function rowsToPoints(rows: SensorRow[], deviceId: string): Point[] {
         pts.push({
           label: "",
           timestamp: prevD.getTime() + 1,
-          soil_moisture: null,
-          soil_temperature_c: null,
-          nitrogen: null,
-          phosphorus: null,
-          potassium: null,
-          test1: null,
-          test2: null,
-          test3: null,
+          message1: null,
+          message2: null,
+          message3: null,
+          message4: null,
+          message5: null,
+          message6: null,
+          message7: null,
+          message8: null,
           isGap: true,
         });
       }
@@ -103,14 +103,14 @@ function rowsToPoints(rows: SensorRow[], deviceId: string): Point[] {
     pts.push({
       label: dateFormatter(d.getTime()),
       timestamp: d.getTime(),
-      soil_moisture: r.soil_moisture,
-      soil_temperature_c: r.soil_temperature_c,
-      nitrogen: r.nitrogen,
-      phosphorus: r.phosphorus,
-      potassium: r.potassium,
-      test1: r.test1,
-      test2: r.test2,
-      test3: r.test3,
+      message1: r.message1,
+      message2: r.message2,
+      message3: r.message3,
+      message4: r.message4,
+      message5: r.message5,
+      message6: r.message6,
+      message7: r.message7,
+      message8: r.message8,
     });
   }
 
@@ -136,14 +136,14 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
       "Tarih/Saat": r.received_at ? new Date(r.received_at).toLocaleString("tr-TR") : "",
       "Cihaz ID": r.device_id,
       "Ağ Geçidi": r.gateway_id,
-      "Toprak Nemi": r.soil_moisture,
-      "Sıcaklık (°C)": r.soil_temperature_c,
-      "Azot (N)": r.nitrogen,
-      "Fosfor (P)": r.phosphorus,
-      "Potasyum (K)": r.potassium,
-      "Test 1": r.test1,
-      "Test 2": r.test2,
-      "Test 3": r.test3,
+      "Hava Sıcaklığı (°C)": r.message1,
+      "Bağıl Nem (%)": r.message2,
+      "Toprak Nemi (%)": r.message3,
+      "Azot (N) ppm": r.message4,
+      "Fosfor (P) ppm": r.message5,
+      "Potasyum (K) ppm": r.message6,
+      "pH": r.message7,
+      "İletkenlik (dS/m)": r.message8,
       "Sinyal (RSSI)": r.rssi,
       "SNR": r.snr,
       "Enlem": r.latitude,
@@ -197,52 +197,7 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
         <p className="muted-line">Seri yok.</p>
       ) : (
         <div className="chart-pair-grid">
-          <ChartPanel>
-            <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
-              <LineChart data={points} margin={CHART_MARGIN}>
-                <Legend {...legendTop} />
-                <CartesianGrid {...grid} />
-                <XAxis 
-                  dataKey="timestamp" 
-                  type="number" 
-                  scale="time" 
-                  domain={["dataMin", "dataMax"]} 
-                  tickFormatter={dateFormatter} 
-                  tick={axis} 
-                  tickMargin={8} 
-                  minTickGap={28} 
-                />
-                <YAxis yAxisId="l" tick={axis} width={42} domain={["auto", "auto"]} />
-                <YAxis yAxisId="r" orientation="right" tick={axis} width={44} domain={["auto", "auto"]} />
-                <Tooltip 
-                  contentStyle={tooltipStyle} 
-                  labelStyle={{ color: "var(--muted)" }} 
-                  labelFormatter={dateFormatter}
-                />
-                <Line
-                  yAxisId="l"
-                  type="monotone"
-                  dataKey="soil_moisture"
-                  name={METRIC_DISPLAY.soil_moisture.label}
-                  stroke="#11a26d"
-                  strokeWidth={2}
-                  dot={false}
-                  connectNulls={false}
-                />
-                <Line
-                  yAxisId="r"
-                  type="monotone"
-                  dataKey="soil_temperature_c"
-                  name={METRIC_DISPLAY.soil_temperature_c.label}
-                  stroke="#c2952b"
-                  strokeWidth={2}
-                  dot={false}
-                  connectNulls={false}
-                />
-              </LineChart>
-            </ResponsiveContainer>
-          </ChartPanel>
-
+          {/* 1. Grafik: Hava Sıcaklığı */}
           <ChartPanel>
             <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
               <LineChart data={points} margin={CHART_MARGIN}>
@@ -264,7 +219,83 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
                   labelStyle={{ color: "var(--muted)" }} 
                   labelFormatter={dateFormatter}
                 />
-                {(["nitrogen", "phosphorus", "potassium"] as const).map((key, i) => (
+                {(["message1"] as const).map((key, i) => (
+                  <Line
+                    key={key}
+                    type="monotone"
+                    dataKey={key}
+                    name={METRIC_DISPLAY[key].label}
+                    stroke="#c2952b"
+                    strokeWidth={2}
+                    dot={false}
+                    connectNulls={false}
+                  />
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+          </ChartPanel>
+
+          {/* 2. Grafik: Bağıl Nem, Toprak Nemi */}
+          <ChartPanel>
+            <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
+              <LineChart data={points} margin={CHART_MARGIN}>
+                <Legend {...legendTop} />
+                <CartesianGrid {...grid} />
+                <XAxis 
+                  dataKey="timestamp" 
+                  type="number" 
+                  scale="time" 
+                  domain={["dataMin", "dataMax"]} 
+                  tickFormatter={dateFormatter} 
+                  tick={axis} 
+                  tickMargin={8} 
+                  minTickGap={28} 
+                />
+                <YAxis tick={axis} width={42} domain={["auto", "auto"]} />
+                <Tooltip 
+                  contentStyle={tooltipStyle} 
+                  labelStyle={{ color: "var(--muted)" }} 
+                  labelFormatter={dateFormatter}
+                />
+                {(["message2", "message3"] as const).map((key, i) => (
+                  <Line
+                    key={key}
+                    type="monotone"
+                    dataKey={key}
+                    name={METRIC_DISPLAY[key].label}
+                    stroke={["#3b82f6", "#11a26d"][i]}
+                    strokeWidth={2}
+                    dot={false}
+                    connectNulls={false}
+                  />
+                ))}
+              </LineChart>
+            </ResponsiveContainer>
+          </ChartPanel>
+
+          {/* 3. Grafik: Toprak Element Değerleri (N, P, K) */}
+          <ChartPanel>
+            <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
+              <LineChart data={points} margin={CHART_MARGIN}>
+                <Legend {...legendTop} />
+                <CartesianGrid {...grid} />
+                <XAxis 
+                  dataKey="timestamp" 
+                  type="number" 
+                  scale="time" 
+                  domain={["dataMin", "dataMax"]} 
+                  tickFormatter={dateFormatter} 
+                  tick={axis} 
+                  tickMargin={8} 
+                  minTickGap={28} 
+                />
+                <YAxis tick={axis} width={42} domain={["auto", "auto"]} />
+                <Tooltip 
+                  contentStyle={tooltipStyle} 
+                  labelStyle={{ color: "var(--muted)" }} 
+                  labelFormatter={dateFormatter}
+                />
+                {(["message4", "message5", "message6"] as const).map((key, i) => (
                   <Line
                     key={key}
                     type="monotone"
@@ -280,6 +311,7 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
             </ResponsiveContainer>
           </ChartPanel>
 
+          {/* 4. Grafik: pH ve İletkenlik */}
           <ChartPanel>
             <ResponsiveContainer width="100%" height={CHART_HEIGHT}>
               <LineChart data={points} margin={CHART_MARGIN}>
@@ -301,13 +333,13 @@ export function SensorCharts({ rows }: { rows: SensorRow[] }) {
                   labelStyle={{ color: "var(--muted)" }} 
                   labelFormatter={dateFormatter}
                 />
-                {(["test1", "test2", "test3"] as const).map((key, i) => (
+                {(["message7", "message8"] as const).map((key, i) => (
                   <Line
                     key={key}
                     type="monotone"
                     dataKey={key}
                     name={METRIC_DISPLAY[key].label}
-                    stroke={["#ef4444", "#10b981", "#3b82f6"][i]}
+                    stroke={["#ec4899", "#8b5cf6"][i]}
                     strokeWidth={2}
                     dot={false}
                     connectNulls={false}

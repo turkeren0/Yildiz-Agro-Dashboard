@@ -21,14 +21,14 @@ function fmtTime(iso: string | null): string {
 }
 
 const metricIcon: Record<(typeof METRIC_ORDER)[number], ReactNode> = {
-  soil_moisture: <IconMoisture />,
-  soil_temperature_c: <IconTemp />,
-  nitrogen: <IconN />,
-  phosphorus: <IconP />,
-  potassium: <IconK />,
-  test1: <IconTest />,
-  test2: <IconTest />,
-  test3: <IconTest />,
+  message1: <IconTemp />,
+  message2: <IconMoisture />,
+  message3: <IconMoisture />,
+  message4: <IconN />,
+  message5: <IconP />,
+  message6: <IconK />,
+  message7: <IconTest />, // pH
+  message8: <IconTest />, // EC
 };
 
 type Props = { row: SensorRow };
